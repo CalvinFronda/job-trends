@@ -1,0 +1,17 @@
+fastapi
+uvicorn[standard]
+requests
+sqlalchemy[asyncio]
+asyncpg
+alembic
+pydantic
+python-dotenv
+beautifulsoup4
+nltk
+pytest
+pytest-asyncio
+httpx
+responses
+aiosqlite
+python-jobspy
+pandas
