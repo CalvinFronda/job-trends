@@ -24,6 +24,19 @@ async def upsert_jobs(session, jobs_list):
         if exists:
             continue
         skills = extract_skills(j.get("description", ""))
+        
+        # Handle posted_at - use provided value or default to now
+        posted_at = j.get("posted_at")
+        if posted_at is None:
+            posted_at = datetime.utcnow()
+        elif isinstance(posted_at, str):
+            # If it's a string, try to parse it
+            try:
+                from dateutil import parser
+                posted_at = parser.parse(posted_at)
+            except:
+                posted_at = datetime.utcnow()
+        
         job = Job(
             company=j.get("company"),
             source=j.get("source"),
@@ -35,7 +48,7 @@ async def upsert_jobs(session, jobs_list):
             raw_json=j.get("raw"),
             dedup_hash=dedup,
             skills=skills,
-            posted_at=datetime.utcnow(),
+            posted_at=posted_at,
         )
         session.add(job)
         inserted += 1
